@@ -1,0 +1,576 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>معلومات جهازي - العثور على الأجهزة</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+
+        body {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            min-height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            padding: 20px;
+        }
+
+        .container {
+            max-width: 600px;
+            width: 100%;
+            background: rgba(255, 255, 255, 0.95);
+            backdrop-filter: blur(10px);
+            border-radius: 30px;
+            padding: 30px 25px;
+            box-shadow: 0 20px 60px rgba(0,0,0,0.3);
+            border: 1px solid rgba(255,255,255,0.3);
+        }
+
+        h1 {
+            color: #333;
+            font-size: 28px;
+            font-weight: 600;
+            margin-bottom: 8px;
+            text-align: center;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 10px;
+        }
+
+        h1 i {
+            font-size: 32px;
+            color: #667eea;
+        }
+
+        .subtitle {
+            text-align: center;
+            color: #666;
+            margin-bottom: 30px;
+            font-size: 16px;
+        }
+
+        .device-card {
+            background: #f8f9ff;
+            border-radius: 24px;
+            padding: 20px;
+            margin-bottom: 30px;
+            border: 1px solid #e0e7ff;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.05);
+        }
+
+        .device-header {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            margin-bottom: 20px;
+            border-bottom: 2px dashed #cbd5e1;
+            padding-bottom: 15px;
+        }
+
+        .device-header i {
+            font-size: 36px;
+            color: #667eea;
+            background: white;
+            padding: 12px;
+            border-radius: 50%;
+            box-shadow: 0 4px 10px rgba(102, 126, 234, 0.2);
+        }
+
+        .device-header h2 {
+            font-size: 20px;
+            font-weight: 600;
+            color: #2d3748;
+        }
+
+        .info-grid {
+            display: flex;
+            flex-direction: column;
+            gap: 15px;
+        }
+
+        .info-row {
+            display: flex;
+            align-items: center;
+            background: white;
+            padding: 12px 15px;
+            border-radius: 16px;
+            box-shadow: 0 2px 5px rgba(0,0,0,0.02);
+        }
+
+        .info-icon {
+            width: 40px;
+            height: 40px;
+            background: #eef2ff;
+            border-radius: 12px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin-left: 15px;
+            color: #667eea;
+            font-size: 20px;
+        }
+
+        .info-content {
+            flex: 1;
+        }
+
+        .info-label {
+            font-size: 13px;
+            color: #718096;
+            margin-bottom: 4px;
+        }
+
+        .info-value {
+            font-size: 16px;
+            font-weight: 500;
+            color: #1e293b;
+            word-break: break-word;
+        }
+
+        .btn-group {
+            display: flex;
+            gap: 12px;
+            margin-top: 25px;
+        }
+
+        .btn {
+            flex: 1;
+            padding: 16px 12px;
+            border: none;
+            border-radius: 20px;
+            font-size: 16px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 10px;
+        }
+
+        .btn-primary {
+            background: #667eea;
+            color: white;
+            box-shadow: 0 10px 20px rgba(102, 126, 234, 0.3);
+        }
+
+        .btn-primary:hover {
+            background: #5a67d8;
+            transform: translateY(-2px);
+        }
+
+        .btn-secondary {
+            background: #fff;
+            color: #4a5568;
+            border: 1px solid #e2e8f0;
+        }
+
+        .btn-secondary:hover {
+            background: #f7fafc;
+            border-color: #cbd5e0;
+        }
+
+        .section-title {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            margin: 30px 0 15px;
+            color: #2d3748;
+            font-size: 20px;
+        }
+
+        .section-title i {
+            color: #667eea;
+            font-size: 24px;
+        }
+
+        .devices-list {
+            list-style: none;
+            margin-bottom: 20px;
+        }
+
+        .device-item {
+            background: white;
+            border-radius: 20px;
+            padding: 18px;
+            margin-bottom: 12px;
+            display: flex;
+            align-items: center;
+            gap: 15px;
+            box-shadow: 0 4px 10px rgba(0,0,0,0.03);
+            border: 1px solid #edf2f7;
+            transition: 0.2s;
+        }
+
+        .device-item:hover {
+            border-color: #c3dafe;
+            box-shadow: 0 6px 15px rgba(102, 126, 234, 0.1);
+        }
+
+        .device-icon {
+            background: #eef2ff;
+            width: 50px;
+            height: 50px;
+            border-radius: 18px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: #667eea;
+            font-size: 24px;
+        }
+
+        .device-details {
+            flex: 1;
+        }
+
+        .device-name {
+            font-weight: 600;
+            color: #1e293b;
+            margin-bottom: 4px;
+        }
+
+        .device-meta {
+            font-size: 13px;
+            color: #718096;
+            display: flex;
+            gap: 15px;
+            flex-wrap: wrap;
+        }
+
+        .device-meta span {
+            display: flex;
+            align-items: center;
+            gap: 5px;
+        }
+
+        .delete-device {
+            color: #f56565;
+            background: #fff5f5;
+            width: 36px;
+            height: 36px;
+            border-radius: 12px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            cursor: pointer;
+            border: none;
+            font-size: 18px;
+            transition: 0.2s;
+        }
+
+        .delete-device:hover {
+            background: #fed7d7;
+            color: #c53030;
+        }
+
+        .empty-message {
+            text-align: center;
+            color: #a0aec0;
+            padding: 30px 20px;
+            background: #f7fafc;
+            border-radius: 20px;
+            font-size: 15px;
+        }
+
+        footer {
+            text-align: center;
+            margin-top: 30px;
+            color: #a0aec0;
+            font-size: 14px;
+        }
+
+        /* أيقونات افتراضية (سنستخدم رموز Unicode بدلاً من FontAwesome لتبسيط) */
+        .icon-mobile:before { content: "📱"; }
+        .icon-info:before { content: "ℹ️"; }
+        .icon-save:before { content: "💾"; }
+        .icon-trash:before { content: "🗑️"; }
+        .icon-device:before { content: "📲"; }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h1>
+            <span>📱</span> معلومات جهازي <span>🔍</span>
+        </h1>
+        <div class="subtitle">تعرف على جهازك الحالي وسجل الأجهزة المرتبطة</div>
+
+        <!-- بطاقة الجهاز الحالي -->
+        <div class="device-card" id="currentDeviceCard">
+            <div class="device-header">
+                <span style="font-size: 40px;">📱</span>
+                <h2>الجهاز الحالي</h2>
+            </div>
+            <div class="info-grid" id="deviceInfo">
+                <!-- تملأ بواسطة JavaScript -->
+                <div class="info-row">
+                    <div class="info-icon">📱</div>
+                    <div class="info-content">
+                        <div class="info-label">نوع الجهاز</div>
+                        <div class="info-value" id="deviceType">جاري التحميل...</div>
+                    </div>
+                </div>
+                <div class="info-row">
+                    <div class="info-icon">💻</div>
+                    <div class="info-content">
+                        <div class="info-label">نظام التشغيل</div>
+                        <div class="info-value" id="os">...</div>
+                    </div>
+                </div>
+                <div class="info-row">
+                    <div class="info-icon">🌐</div>
+                    <div class="info-content">
+                        <div class="info-label">المتصفح</div>
+                        <div class="info-value" id="browser">...</div>
+                    </div>
+                </div>
+                <div class="info-row">
+                    <div class="info-icon">📏</div>
+                    <div class="info-content">
+                        <div class="info-label">دقة الشاشة</div>
+                        <div class="info-value" id="screen">...</div>
+                    </div>
+                </div>
+                <div class="info-row">
+                    <div class="info-icon">🔤</div>
+                    <div class="info-content">
+                        <div class="info-label">اللغة</div>
+                        <div class="info-value" id="language">...</div>
+                    </div>
+                </div>
+                <div class="info-row">
+                    <div class="info-icon">🆔</div>
+                    <div class="info-content">
+                        <div class="info-label">User Agent</div>
+                        <div class="info-value" id="userAgent" style="font-size: 12px;">...</div>
+                    </div>
+                </div>
+            </div>
+            <div class="btn-group">
+                <button class="btn btn-primary" id="saveDeviceBtn">
+                    <span>💾</span> حفظ هذا الجهاز
+                </button>
+                <button class="btn btn-secondary" id="clearAllBtn">
+                    <span>🗑️</span> مسح الكل
+                </button>
+            </div>
+        </div>
+
+        <!-- قائمة الأجهزة المحفوظة -->
+        <div class="section-title">
+            <span>📋</span>
+            <h3>الأجهزة المسجلة (مشابهة للعثور على جهازي)</h3>
+        </div>
+        <div id="devicesListContainer">
+            <ul class="devices-list" id="devicesList">
+                <!-- سيتم ملؤها ديناميكياً -->
+            </ul>
+            <div id="emptyListMessage" class="empty-message">
+                <span>📭</span> لا توجد أجهزة مسجلة بعد. اضغط على "حفظ هذا الجهاز" لإضافته.
+            </div>
+        </div>
+        <footer>جميع البيانات مخزنة محلياً على جهازك</footer>
+    </div>
+
+    <script>
+        (function() {
+            // --- دالة لجمع معلومات الجهاز الحالي ---
+            function getDeviceInfo() {
+                const ua = navigator.userAgent;
+                const platform = navigator.platform || 'غير معروف';
+                const language = navigator.language || navigator.userLanguage || 'غير معروف';
+                const screenWidth = window.screen.width;
+                const screenHeight = window.screen.height;
+                const screenSize = screenWidth + 'x' + screenHeight;
+
+                // محاولة استخراج نوع الجهاز (هاتف/تابلت/كمبيوتر)
+                let deviceType = 'غير معروف';
+                if (/mobile|android|iphone|ipad|ipod|blackberry|windows phone/i.test(ua)) {
+                    if (/ipad|tablet|kindle|silk|playbook|(android(?!.*mobile))/i.test(ua)) {
+                        deviceType = 'جهاز لوحي (Tablet)';
+                    } else {
+                        deviceType = 'هاتف محمول (Mobile)';
+                    }
+                } else {
+                    deviceType = 'كمبيوتر (Desktop)';
+                }
+
+                // محاولة استخراج نظام التشغيل
+                let os = 'غير معروف';
+                if (/windows nt 10/i.test(ua)) os = 'Windows 10';
+                else if (/windows nt 6.1/i.test(ua)) os = 'Windows 7';
+                else if (/windows nt 6.2/i.test(ua)) os = 'Windows 8';
+                else if (/windows nt 6.3/i.test(ua)) os = 'Windows 8.1';
+                else if (/windows nt 11/i.test(ua)) os = 'Windows 11';
+                else if (/macintosh|mac os x/i.test(ua)) os = 'macOS';
+                else if (/android/i.test(ua)) os = 'Android';
+                else if (/iphone|ipad|ipod/i.test(ua)) os = 'iOS';
+                else if (/linux/i.test(ua)) os = 'Linux';
+
+                // محاولة استخراج اسم المتصفح
+                let browser = 'غير معروف';
+                if (/edg/i.test(ua)) browser = 'Edge';
+                else if (/firefox/i.test(ua)) browser = 'Firefox';
+                else if (/chrome|crios/i.test(ua)) browser = 'Chrome';
+                else if (/safari/i.test(ua) && !/chrome|crios/i.test(ua)) browser = 'Safari';
+                else if (/opr|opera/i.test(ua)) browser = 'Opera';
+
+                // محاولة استخراج نموذج محدد (بسيط)
+                let model = 'غير معروف';
+                const mobileMatch = ua.match(/\(([^)]+)\)/);
+                if (mobileMatch && mobileMatch[1]) {
+                    model = mobileMatch[1];
+                }
+
+                return {
+                    deviceType,
+                    os,
+                    browser,
+                    screenSize,
+                    language,
+                    userAgent: ua,
+                    model: model,
+                    platform: platform,
+                    fullName: `${deviceType} - ${os} - ${browser}` // اسم مختصر
+                };
+            }
+
+            // --- عناصر DOM ---
+            const deviceTypeEl = document.getElementById('deviceType');
+            const osEl = document.getElementById('os');
+            const browserEl = document.getElementById('browser');
+            const screenEl = document.getElementById('screen');
+            const languageEl = document.getElementById('language');
+            const userAgentEl = document.getElementById('userAgent');
+            const saveBtn = document.getElementById('saveDeviceBtn');
+            const clearAllBtn = document.getElementById('clearAllBtn');
+            const devicesListEl = document.getElementById('devicesList');
+            const emptyMsgEl = document.getElementById('emptyListMessage');
+
+            // --- عرض معلومات الجهاز الحالي ---
+            const currentInfo = getDeviceInfo();
+            deviceTypeEl.textContent = currentInfo.deviceType + (currentInfo.model !== 'غير معروف' ? ` (${currentInfo.model})` : '');
+            osEl.textContent = currentInfo.os;
+            browserEl.textContent = currentInfo.browser;
+            screenEl.textContent = currentInfo.screenSize;
+            languageEl.textContent = currentInfo.language;
+            userAgentEl.textContent = currentInfo.userAgent;
+
+            // --- التعامل مع التخزين المحلي (localStorage) ---
+            const STORAGE_KEY = 'savedDevices';
+
+            // تحميل الأجهزة المحفوظة
+            let savedDevices = [];
+            try {
+                const stored = localStorage.getItem(STORAGE_KEY);
+                if (stored) {
+                    savedDevices = JSON.parse(stored);
+                }
+            } catch (e) {
+                console.warn('فشل قراءة التخزين المحلي', e);
+            }
+
+            // دالة لحفظ المصفوفة في localStorage
+            function persistDevices() {
+                localStorage.setItem(STORAGE_KEY, JSON.stringify(savedDevices));
+                renderDevicesList();
+            }
+
+            // دالة إضافة جهاز جديد
+            function addCurrentDevice() {
+                const newDevice = {
+                    id: Date.now(), // معرف فريد
+                    name: currentInfo.fullName,
+                    model: currentInfo.model,
+                    os: currentInfo.os,
+                    browser: currentInfo.browser,
+                    screen: currentInfo.screenSize,
+                    language: currentInfo.language,
+                    date: new Date().toLocaleString('ar-EG'),
+                    userAgent: currentInfo.userAgent
+                };
+                savedDevices.unshift(newDevice); // الأحدث في الأعلى
+                persistDevices();
+            }
+
+            // دالة حذف جهاز معين
+            function deleteDevice(id) {
+                savedDevices = savedDevices.filter(dev => dev.id !== id);
+                persistDevices();
+            }
+
+            // دالة مسح الكل
+            function clearAll() {
+                if (savedDevices.length > 0 && confirm('هل أنت متأكد من حذف جميع الأجهزة المسجلة؟')) {
+                    savedDevices = [];
+                    persistDevices();
+                }
+            }
+
+            // دالة عرض القائمة
+            function renderDevicesList() {
+                if (savedDevices.length === 0) {
+                    devicesListEl.innerHTML = '';
+                    emptyMsgEl.style.display = 'block';
+                    return;
+                }
+                emptyMsgEl.style.display = 'none';
+
+                let html = '';
+                savedDevices.forEach(dev => {
+                    html += `
+                        <li class="device-item" data-id="${dev.id}">
+                            <div class="device-icon">📱</div>
+                            <div class="device-details">
+                                <div class="device-name">${dev.name || 'جهاز'}</div>
+                                <div class="device-meta">
+                                    <span>🕒 ${dev.date}</span>
+                                    <span>📱 ${dev.model.substring(0, 30)}</span>
+                                    <span>💻 ${dev.os}</span>
+                                </div>
+                            </div>
+                            <button class="delete-device" onclick="deleteDeviceHandler(${dev.id})" title="حذف">🗑️</button>
+                        </li>
+                    `;
+                });
+                devicesListEl.innerHTML = html;
+            }
+
+            // جعل دالة الحذف متاحة عالمياً (للزر)
+            window.deleteDeviceHandler = function(id) {
+                deleteDevice(id);
+            };
+
+            // --- أحداث الأزرار ---
+            saveBtn.addEventListener('click', function() {
+                addCurrentDevice();
+            });
+
+            clearAllBtn.addEventListener('click', function() {
+                clearAll();
+            });
+
+            // عرض القائمة عند التحميل
+            renderDevicesList();
+
+            // تحديث إذا تم تغيير القائمة من مكان آخر (غير مستخدم لكن للسلامة)
+            window.addEventListener('storage', function(e) {
+                if (e.key === STORAGE_KEY) {
+                    try {
+                        savedDevices = JSON.parse(e.newValue) || [];
+                    } catch {
+                        savedDevices = [];
+                    }
+                    renderDevicesList();
+                }
+            });
+        })();
+    </script>
+</body>
+</html>
